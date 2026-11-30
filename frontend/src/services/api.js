@@ -4,7 +4,8 @@
  * Gracefully falls back to local data if backend is offline or unreachable.
  */
 
-const API_BASE = '/api';
+// const API_BASE = '/api';
+const API_BASE = 'https://divinitypicturesvfx-1.onrender.com/api';
 
 // Helper to get stored auth token
 function getAuthHeader() {
@@ -51,6 +52,7 @@ async function request(endpoint, options = {}) {
 }
 
 export const api = {
+
   // --- Health Check ---
   health: () => request('/system/health'),
 

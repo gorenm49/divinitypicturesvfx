@@ -32,6 +32,7 @@ backend/tests/__pycache__/
 backend/*.db
 backend/uploads/*
 !backend/uploads/.gitkeep
+!backend/uploads/hero-video.mp4
 
 # IDE & OS
 .vscode/*
