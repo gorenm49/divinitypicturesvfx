@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { api } from '../services/api';
 
 const serviceLabels = {
   cgi: 'CGI & 3D Animation',
@@ -98,6 +99,15 @@ export default function Contact() {
       if (response.ok && result.success) {
         setStatus('success');
         setFormData({ name: '', email: '', company: '', service: '', message: '' });
+
+        // Also record inquiry in FastAPI backend database
+        api.contact.submit({
+          name: formData.name,
+          email: formData.email,
+          company: formData.company || 'Not Specified',
+          service: readableService,
+          message: formData.message || '',
+        }).catch((e) => console.warn('Backend inquiry sync note:', e));
       } else {
         throw new Error(result.message || 'Failed to send message via Web3Forms.');
       }

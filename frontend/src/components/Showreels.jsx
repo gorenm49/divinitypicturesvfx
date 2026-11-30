@@ -1,53 +1,20 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-
-// Thumbnails for the 3 YouTube showreels
-import badCopReelImg from '../assets/reel-bad-cop.jpg';
-import showreel2023Img from '../assets/reel-showreel-2023.jpg';
-import showreel2022Img from '../assets/reel-showreel-2022.jpg';
-
-const reels = [
-  {
-    id: 'bad-cop',
-    image: badCopReelImg,
-    badge: 'VFX Breakdown',
-    badgeType: 'accent',
-    title: 'Bad Cop — VFX Breakdown',
-    duration: '00:36',
-    videoId: 'GV-lTzx9SyU',
-    youtubeUrl: 'https://youtu.be/GV-lTzx9SyU?si=qSjChjwvw8LmirF-',
-    embedUrl: 'https://www.youtube.com/embed/GV-lTzx9SyU?autoplay=1&rel=0',
-  },
-  {
-    id: 'showreel-2023',
-    image: showreel2023Img,
-    badge: 'Featured Reel',
-    badgeType: 'accent',
-    title: 'Divinity Pictures — 2023 VFX Showreel',
-    duration: '01:45',
-    videoId: 'gNRUq9ZJ2qE',
-    youtubeUrl: 'https://youtu.be/gNRUq9ZJ2qE?si=T0MsiJzcF50jJgl5',
-    embedUrl: 'https://www.youtube.com/embed/gNRUq9ZJ2qE?autoplay=1&rel=0',
-  },
-  {
-    id: 'showreel-2022',
-    image: showreel2022Img,
-    badge: 'VFX Showreel',
-    badgeType: 'surface',
-    title: 'Divinity Pictures — 2022 VFX Showreel',
-    duration: '02:11',
-    videoId: 'K7k-8SHRRvg',
-    youtubeUrl: 'https://youtu.be/K7k-8SHRRvg?si=8kD0GRc9A1zT0AU1',
-    embedUrl: 'https://www.youtube.com/embed/K7k-8SHRRvg?autoplay=1&rel=0',
-  },
-];
+import { useData } from '../context/DataContext';
 
 export default function Showreels() {
-  const [activeIndex, setActiveIndex] = useState(1);
-  const [activeReel, setActiveReel] = useState(reels[1]);
+  const { showreels: reels } = useData();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeReel, setActiveReel] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalClosing, setModalClosing] = useState(false);
   const sectionRef = useRef(null);
   const modalRef = useRef(null);
+
+  useEffect(() => {
+    if (activeIndex >= reels.length && reels.length > 0) {
+      setActiveIndex(0);
+    }
+  }, [reels.length, activeIndex]);
 
   /* ── Intersection observer for reveal animations ── */
   useEffect(() => {
@@ -95,13 +62,35 @@ export default function Showreels() {
   }, [modalOpen, closeModal]);
 
   /* ── Carousel helpers ── */
-  const getOrder = () => {
-    const prev = (activeIndex - 1 + reels.length) % reels.length;
-    const next = (activeIndex + 1) % reels.length;
-    return [prev, activeIndex, next];
-  };
+  if (!reels || reels.length === 0) {
+    return (
+      <section id="showreels" className="section-padding" ref={sectionRef}>
+        <div className="container">
+          <div className="label-with-lines reveal">
+            <div className="label-line"></div>
+            <span className="section-label" style={{ marginBottom: 0 }}>
+              Showreels
+            </span>
+            <div className="label-line"></div>
+          </div>
+          <h2
+            className="section-title reveal reveal-delay-1"
+            style={{ textAlign: 'center', marginBottom: 40 }}
+          >
+            See Our Craft in Motion
+          </h2>
+          <p style={{ textAlign: 'center', color: 'var(--beige)', opacity: 0.7 }}>
+            No showreels currently published. Use the Admin Portal to add reels.
+          </p>
+        </div>
+      </section>
+    );
+  }
 
-  const [left, center, right] = getOrder();
+  const currentIdx = activeIndex % reels.length;
+  const left = (currentIdx - 1 + reels.length) % reels.length;
+  const center = currentIdx;
+  const right = (currentIdx + 1) % reels.length;
 
   const goNext = () => setActiveIndex((prev) => (prev + 1) % reels.length);
   const goPrev = () => setActiveIndex((prev) => (prev - 1 + reels.length) % reels.length);

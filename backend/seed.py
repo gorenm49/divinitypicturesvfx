@@ -1,0 +1,243 @@
+from sqlalchemy.orm import Session
+from .models import User, Service, Project, Recommendation, Showreel
+from .auth import get_password_hash
+
+DEFAULT_SERVICES = [
+    {
+        "id": "srv-1",
+        "icon": "auto_awesome",
+        "title": "CGI & 3D Animation",
+        "desc": "Photorealistic CG environments, creatures, and effects built with cutting-edge tools and unmatched artistry.",
+        "sort_order": 1,
+    },
+    {
+        "id": "srv-2",
+        "icon": "layers",
+        "title": "Compositing",
+        "desc": "Seamless integration of live-action and digital elements using industry-leading compositing pipelines.",
+        "sort_order": 2,
+    },
+    {
+        "id": "srv-3",
+        "icon": "movie_filter",
+        "title": "Matte Painting",
+        "desc": "Stunning digital environments that transport audiences to worlds beyond imagination.",
+        "sort_order": 3,
+    },
+]
+
+DEFAULT_PROJECTS = [
+    {
+        "id": "the-vvaan",
+        "name": "The Vvaan",
+        "year": "2026",
+        "type": "Movie",
+        "tag": "Supernatural Thriller",
+        "image": "vvaan",
+        "sort_order": 1,
+    },
+    {
+        "id": "raja-shivaji",
+        "name": "Raja Shivaji",
+        "year": "2026",
+        "type": "Movie",
+        "tag": "Historical Epic",
+        "image": "raja-shivaji",
+        "sort_order": 2,
+    },
+    {
+        "id": "tumbadchi-manjula",
+        "name": "Tumbadchi Manjula",
+        "year": "2026",
+        "type": "Movie",
+        "tag": "Folklore / Drama",
+        "image": "tumbadchi-manjula",
+        "sort_order": 3,
+    },
+    {
+        "id": "paach-futacha-bachchan",
+        "name": "Paach Futacha Bachchan",
+        "year": "2026",
+        "type": "Movie",
+        "tag": "Comedy / Drama",
+        "image": "paach-futacha-bachan",
+        "sort_order": 4,
+    },
+    {
+        "id": "undekhi-s4",
+        "name": "Undekhi (Season 4)",
+        "year": "2026",
+        "type": "Web Series",
+        "tag": "Crime Thriller",
+        "image": "undekhi",
+        "sort_order": 5,
+    },
+    {
+        "id": "dhurandhar",
+        "name": "Dhurandhar",
+        "year": "2025",
+        "type": "Movie",
+        "tag": "Action / Spy Thriller",
+        "image": "dhurandhar",
+        "sort_order": 6,
+    },
+    {
+        "id": "tron-ares",
+        "name": "TRON: Ares",
+        "year": "2025",
+        "type": "Movie",
+        "tag": "Sci-Fi / Action",
+        "image": "tron-ares",
+        "sort_order": 7,
+    },
+    {
+        "id": "bad-cop",
+        "name": "Bad Cop",
+        "year": "2024",
+        "type": "Web Series",
+        "tag": "Action / Crime",
+        "image": "bad-cop",
+        "sort_order": 8,
+    },
+    {
+        "id": "the-trial",
+        "name": "The Trial",
+        "year": "2023",
+        "type": "Web Series",
+        "tag": "Legal Drama",
+        "image": "the-trial",
+        "sort_order": 9,
+    },
+    {
+        "id": "plane",
+        "name": "Plane",
+        "year": "2023",
+        "type": "Movie",
+        "tag": "Action / Survival Thriller",
+        "image": "plane",
+        "sort_order": 10,
+    },
+    {
+        "id": "an-action-hero",
+        "name": "An Action Hero",
+        "year": "2022",
+        "type": "Movie",
+        "tag": "Action / Dark Comedy",
+        "image": "an-action-hero",
+        "sort_order": 11,
+    },
+    {
+        "id": "har-har-mahadev",
+        "name": "Har Har Mahadev",
+        "year": "2022",
+        "type": "Movie",
+        "tag": "Historical Action",
+        "image": "har-har-mahadev",
+        "sort_order": 12,
+    },
+]
+
+DEFAULT_RECOMMENDATIONS = [
+    {
+        "id": "starbright",
+        "name": "Starbright",
+        "year": "2026",
+        "type": "Movie",
+        "tag": "Fantasy / Adventure",
+        "image": "starbright",
+        "sort_order": 1,
+    },
+    {
+        "id": "baramulla",
+        "name": "Baramulla",
+        "year": "2025",
+        "type": "Movie",
+        "tag": "Supernatural Thriller",
+        "image": "baramulla",
+        "sort_order": 2,
+    },
+]
+
+DEFAULT_SHOWREELS = [
+    {
+        "id": "bad-cop",
+        "title": "Bad Cop — VFX Breakdown",
+        "duration": "00:36",
+        "badge": "VFX Breakdown",
+        "badge_type": "accent",
+        "video_id": "GV-lTzx9SyU",
+        "youtube_url": "https://youtu.be/GV-lTzx9SyU?si=qSjChjwvw8LmirF-",
+        "embed_url": "https://www.youtube.com/embed/GV-lTzx9SyU?autoplay=1&rel=0",
+        "image": "bad-cop-reel",
+        "sort_order": 1,
+    },
+    {
+        "id": "showreel-2023",
+        "title": "Divinity Pictures — 2023 VFX Showreel",
+        "duration": "01:45",
+        "badge": "Featured Reel",
+        "badge_type": "accent",
+        "video_id": "gNRUq9ZJ2qE",
+        "youtube_url": "https://youtu.be/gNRUq9ZJ2qE?si=T0MsiJzcF50jJgl5",
+        "embed_url": "https://www.youtube.com/embed/gNRUq9ZJ2qE?autoplay=1&rel=0",
+        "image": "showreel-2023",
+        "sort_order": 2,
+    },
+    {
+        "id": "showreel-2022",
+        "title": "Divinity Pictures — 2022 VFX Showreel",
+        "duration": "02:11",
+        "badge": "VFX Showreel",
+        "badge_type": "surface",
+        "video_id": "K7k-8SHRRvg",
+        "youtube_url": "https://youtu.be/K7k-8SHRRvg?si=8kD0GRc9A1zT0AU1",
+        "embed_url": "https://www.youtube.com/embed/K7k-8SHRRvg?autoplay=1&rel=0",
+        "image": "showreel-2022",
+        "sort_order": 3,
+    },
+]
+
+def seed_defaults(db: Session, force: bool = False):
+    """Seed initial studio data if database is empty or force=True."""
+    if force:
+        db.query(Service).delete()
+        db.query(Project).delete()
+        db.query(Recommendation).delete()
+        db.query(Showreel).delete()
+        db.commit()
+
+    # 1. Admin User
+    admin_user = db.query(User).filter(User.email == "admin@divinitypictures.com").first()
+    if not admin_user:
+        admin_user = User(
+            id="usr-admin-1",
+            name="Divinity Studio Admin",
+            email="admin@divinitypictures.com",
+            hashed_password=get_password_hash("admin"),
+            role="Super Admin",
+            avatar="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+            auth_provider="local"
+        )
+        db.add(admin_user)
+
+    # 2. Services
+    if db.query(Service).count() == 0:
+        for s in DEFAULT_SERVICES:
+            db.add(Service(**s))
+
+    # 3. Projects
+    if db.query(Project).count() == 0:
+        for p in DEFAULT_PROJECTS:
+            db.add(Project(**p))
+
+    # 4. Recommendations
+    if db.query(Recommendation).count() == 0:
+        for r in DEFAULT_RECOMMENDATIONS:
+            db.add(Recommendation(**r))
+
+    # 5. Showreels
+    if db.query(Showreel).count() == 0:
+        for sr in DEFAULT_SHOWREELS:
+            db.add(Showreel(**sr))
+
+    db.commit()
