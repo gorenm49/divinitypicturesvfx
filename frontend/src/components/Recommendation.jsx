@@ -50,7 +50,7 @@ export default function Recommendation() {
           <div className="label-line"></div>
         </div>
         <h2 className="section-title reveal reveal-delay-1" style={{ textAlign: 'center' }}>
-          Recommendation
+          Acknowledgment
         </h2>
         <p
           className="section-subtitle reveal reveal-delay-2"

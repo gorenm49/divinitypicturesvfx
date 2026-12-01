@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect } from 'react';
+import { createContext, useState, useEffect, useRef } from 'react';
 import {
   initialServices,
   initialProjects,
@@ -116,10 +116,27 @@ export function DataProvider({ children }) {
   const [users, setUsers] = useState(() => getStoredItem(STORAGE_KEYS.USERS, initialAdminUsers));
   const [currentUser, setCurrentUser] = useState(() => getStoredItem(STORAGE_KEYS.SESSION, null));
 
+  // Track in-flight mutations so background focus sync never overwrites active edits
+  const pendingMutationsRef = useRef(0);
+  const lastMutationAtRef = useRef(0);
+
+  const runMutation = async (fn) => {
+    pendingMutationsRef.current += 1;
+    try {
+      return await fn();
+    } finally {
+      pendingMutationsRef.current = Math.max(0, pendingMutationsRef.current - 1);
+      lastMutationAtRef.current = Date.now();
+    }
+  };
+
   // Sync from FastAPI backend on mount and whenever window regains focus
   useEffect(() => {
     let isMounted = true;
-    async function syncFromBackend() {
+    async function syncFromBackend(force = false) {
+      if (!force && (pendingMutationsRef.current > 0 || Date.now() - lastMutationAtRef.current < 2500)) {
+        return;
+      }
       try {
         const [srvRes, projRes, recRes, reelRes, heroRes] = await Promise.all([
           api.services.list(),
@@ -130,6 +147,9 @@ export function DataProvider({ children }) {
         ]);
 
         if (!isMounted) return;
+        if (!force && (pendingMutationsRef.current > 0 || Date.now() - lastMutationAtRef.current < 2500)) {
+          return;
+        }
 
         if (srvRes.ok && Array.isArray(srvRes.data)) {
           setServices(srvRes.data);
@@ -151,9 +171,9 @@ export function DataProvider({ children }) {
       }
     }
 
-    syncFromBackend();
+    syncFromBackend(true);
 
-    const handleFocus = () => syncFromBackend();
+    const handleFocus = () => syncFromBackend(false);
     const handleStorage = (e) => {
       if (e.key === STORAGE_KEYS.SERVICES && e.newValue) setServices(JSON.parse(e.newValue));
       if (e.key === STORAGE_KEYS.PROJECTS && e.newValue) setProjects(JSON.parse(e.newValue).map(normalizeProject));
@@ -216,8 +236,14 @@ export function DataProvider({ children }) {
     };
     setServices((prev) => [newService, ...prev]);
 
-    // Backend sync
-    api.services.create(newService).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      const res = await api.services.create(newService);
+      if (res.ok && res.data) {
+        setServices((prev) => prev.map((s) => (s.id === newService.id ? res.data : s)));
+      } else if (!res.networkError) {
+        console.error('Failed to persist service to backend:', res.error);
+      }
+    });
     return newService;
   };
 
@@ -226,15 +252,20 @@ export function DataProvider({ children }) {
       prev.map((s) => (s.id === updatedService.id ? { ...s, ...updatedService } : s))
     );
 
-    // Backend sync
-    api.services.update(updatedService.id, updatedService).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      const res = await api.services.update(updatedService.id, updatedService);
+      if (!res.ok && res.status === 404) {
+        await api.services.create(updatedService);
+      }
+    });
   };
 
   const deleteService = async (id) => {
     setServices((prev) => prev.filter((s) => s.id !== id));
 
-    // Backend sync
-    api.services.delete(id).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      await api.services.delete(id);
+    });
   };
 
   /* ========================================================
@@ -252,8 +283,15 @@ export function DataProvider({ children }) {
     };
     setProjects((prev) => [newProj, ...prev]);
 
-    // Backend sync
-    api.projects.create(newProj).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      const res = await api.projects.create(newProj);
+      if (res.ok && res.data) {
+        const synced = normalizeProject(res.data);
+        setProjects((prev) => prev.map((p) => (p.id === newProj.id ? synced : p)));
+      } else if (!res.networkError) {
+        console.error('Failed to persist project to backend:', res.error);
+      }
+    });
     return newProj;
   };
 
@@ -262,15 +300,20 @@ export function DataProvider({ children }) {
       prev.map((p) => (p.id === updatedProject.id ? { ...p, ...updatedProject } : p))
     );
 
-    // Backend sync
-    api.projects.update(updatedProject.id, updatedProject).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      const res = await api.projects.update(updatedProject.id, updatedProject);
+      if (!res.ok && res.status === 404) {
+        await api.projects.create(updatedProject);
+      }
+    });
   };
 
   const deleteProject = async (id) => {
     setProjects((prev) => prev.filter((p) => p.id !== id));
 
-    // Backend sync
-    api.projects.delete(id).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      await api.projects.delete(id);
+    });
   };
 
   /* ========================================================
@@ -291,8 +334,15 @@ export function DataProvider({ children }) {
     };
     setRecommendations((prev) => [newRec, ...prev]);
 
-    // Backend sync
-    api.recommendations.create(newRec).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      const res = await api.recommendations.create(newRec);
+      if (res.ok && res.data) {
+        const synced = normalizeRecommendation(res.data);
+        setRecommendations((prev) => prev.map((r) => (r.id === newRec.id ? synced : r)));
+      } else if (!res.networkError) {
+        console.error('Failed to persist recommendation to backend:', res.error);
+      }
+    });
     return newRec;
   };
 
@@ -301,15 +351,20 @@ export function DataProvider({ children }) {
       prev.map((r) => (r.id === updatedRec.id ? { ...r, ...updatedRec } : r))
     );
 
-    // Backend sync
-    api.recommendations.update(updatedRec.id, updatedRec).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      const res = await api.recommendations.update(updatedRec.id, updatedRec);
+      if (!res.ok && res.status === 404) {
+        await api.recommendations.create(updatedRec);
+      }
+    });
   };
 
   const deleteRecommendation = async (id) => {
     setRecommendations((prev) => prev.filter((r) => r.id !== id));
 
-    // Backend sync
-    api.recommendations.delete(id).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      await api.recommendations.delete(id);
+    });
   };
 
   /* ========================================================
@@ -348,9 +403,8 @@ export function DataProvider({ children }) {
     };
     setShowreels((prev) => [newReel, ...prev]);
 
-    // Backend sync using snake_case schema fields
-    api.showreels
-      .create({
+    await runMutation(async () => {
+      const payload = {
         id: newReel.id,
         title: newReel.title,
         duration: newReel.duration,
@@ -360,8 +414,13 @@ export function DataProvider({ children }) {
         youtube_url: newReel.youtubeUrl,
         embed_url: newReel.embedUrl,
         image: newReel.image,
-      })
-      .catch((e) => console.warn('Backend sync warning:', e));
+      };
+      const res = await api.showreels.create(payload);
+      if (res.ok && res.data) {
+        const synced = normalizeShowreel(res.data);
+        setShowreels((prev) => prev.map((r) => (r.id === newReel.id ? synced : r)));
+      }
+    });
     return newReel;
   };
 
@@ -379,8 +438,8 @@ export function DataProvider({ children }) {
       prev.map((r) => (r.id === normalized.id ? { ...r, ...normalized } : r))
     );
 
-    api.showreels
-      .update(normalized.id, {
+    await runMutation(async () => {
+      const payload = {
         title: normalized.title,
         duration: normalized.duration,
         badge: normalized.badge,
@@ -389,15 +448,20 @@ export function DataProvider({ children }) {
         youtube_url: normalized.youtubeUrl,
         embed_url: normalized.embedUrl,
         image: normalized.image,
-      })
-      .catch((e) => console.warn('Backend sync warning:', e));
+      };
+      const res = await api.showreels.update(normalized.id, payload);
+      if (!res.ok && res.status === 404) {
+        await api.showreels.create({ id: normalized.id, ...payload });
+      }
+    });
   };
 
   const deleteShowreel = async (id) => {
     setShowreels((prev) => prev.filter((r) => r.id !== id));
 
-    // Backend sync
-    api.showreels.delete(id).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      await api.showreels.delete(id);
+    });
   };
 
   /* ========================================================
@@ -416,7 +480,12 @@ export function DataProvider({ children }) {
       ...prev.map((v) => ({ ...v, is_active: false })),
     ]);
 
-    api.heroVideo.create(newHero).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      const res = await api.heroVideo.create(newHero);
+      if (res.ok && res.data) {
+        setHeroVideos((prev) => prev.map((v) => (v.id === newHero.id ? res.data : v)));
+      }
+    });
     return newHero;
   };
 
@@ -424,7 +493,9 @@ export function DataProvider({ children }) {
     setHeroVideos((prev) =>
       prev.map((v) => ({ ...v, is_active: v.id === id }))
     );
-    api.heroVideo.activate(id).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      await api.heroVideo.activate(id);
+    });
   };
 
   const deleteHeroVideo = async (id) => {
@@ -435,7 +506,9 @@ export function DataProvider({ children }) {
       }
       return remaining;
     });
-    api.heroVideo.delete(id).catch((e) => console.warn('Backend sync warning:', e));
+    await runMutation(async () => {
+      await api.heroVideo.delete(id);
+    });
   };
 
   /* ========================================================

@@ -23,7 +23,7 @@ export default function Navbar() {
   const links = [
     { label: 'Services', id: 'services' },
     { label: 'Projects', id: 'projects' },
-    { label: 'Recommendation', id: 'recommendation' },
+    { label: 'Acknowledgement', id: 'recommendation' },
     { label: 'Showreels', id: 'showreels' },
     { label: 'About us', id: 'awards' },
     { label: 'Contact', id: 'contact' },

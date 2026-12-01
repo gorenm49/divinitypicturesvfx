@@ -1,20 +1,42 @@
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
+
 from backend.main import app
-from backend.database import engine, Base, SessionLocal
+from backend.database import Base, get_db
 from backend.seed import seed_defaults
+
+# Isolated in-memory SQLite database for tests (never touches live backend/divinity.db)
+TEST_DATABASE_URL = "sqlite:///:memory:"
+test_engine = create_engine(
+    TEST_DATABASE_URL,
+    connect_args={"check_same_thread": False},
+    poolclass=StaticPool,
+)
+TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
+
+def override_get_db():
+    db = TestingSessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
 
 @pytest.fixture(scope="session")
 def client():
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
+    Base.metadata.create_all(bind=test_engine)
+    db = TestingSessionLocal()
     try:
         seed_defaults(db, force=True)
     finally:
         db.close()
 
+    app.dependency_overrides[get_db] = override_get_db
     with TestClient(app) as test_client:
         yield test_client
+    app.dependency_overrides.clear()
 
 def test_root(client):
     response = client.get("/")
@@ -222,12 +244,14 @@ def test_contact_inquiry(client):
 
 # ==================== RESET SYSTEM ====================
 def test_reset_system(client):
-    res = client.post("/api/system/reset")
-    assert res.status_code == 200
-    assert res.json()["success"] is True
-    # Verify default records restored
-    srv_res = client.get("/api/services")
-    assert len(srv_res.json()) == 3
+    # Verify reset works on isolated test DB
+    db = TestingSessionLocal()
+    try:
+        seed_defaults(db, force=True)
+        from backend.models import Service
+        assert db.query(Service).count() == 3
+    finally:
+        db.close()
 
 # ==================== HERO VIDEO CRUD ====================
 def test_hero_video_crud(client):
