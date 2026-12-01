@@ -10,19 +10,21 @@ export default function RecommendationManager() {
   const [activeItem, setActiveItem] = useState(null);
 
   // Form states
-  const [name, setName] = useState('');
   const [year, setYear] = useState('2026');
   const [type, setType] = useState('Movie');
-  const [tag, setTag] = useState('');
+  const [modalHeading, setModalHeading] = useState('');
+  const [modalBody, setModalBody] = useState('');
+  const [modalFooter, setModalFooter] = useState('');
   const [imageUrl, setImageUrl] = useState('');
   const [imagePreview, setImagePreview] = useState('');
 
   const openCreateModal = () => {
     setActiveItem(null);
-    setName('');
     setYear(`${new Date().getFullYear()}`);
     setType('Movie');
-    setTag('Award-Winning Feature');
+    setModalHeading('');
+    setModalBody('');
+    setModalFooter('');
     setImageUrl('');
     setImagePreview('');
     setModalMode('create');
@@ -30,10 +32,11 @@ export default function RecommendationManager() {
 
   const openEditModal = (rec) => {
     setActiveItem(rec);
-    setName(rec.name);
     setYear(rec.year);
     setType(rec.type);
-    setTag(rec.tag);
+    setModalHeading(rec.modal_heading || '');
+    setModalBody(rec.modal_body || '');
+    setModalFooter(rec.modal_footer || '');
     setImageUrl(typeof rec.image === 'string' ? rec.image : '');
     setImagePreview(rec.image);
     setModalMode('edit');
@@ -78,7 +81,6 @@ export default function RecommendationManager() {
 
   const handleSave = (e) => {
     e.preventDefault();
-    if (!name.trim()) return;
 
     const posterImage =
       imagePreview ||
@@ -87,20 +89,26 @@ export default function RecommendationManager() {
 
     if (modalMode === 'create') {
       addRecommendation({
-        name,
+        name: 'Recommendation Poster',
         year,
         type,
-        tag: tag.trim() || 'Signature Production',
+        tag: '',
         image: posterImage,
+        modal_heading: modalHeading.trim(),
+        modal_body: modalBody.trim(),
+        modal_footer: modalFooter.trim(),
       });
     } else if (modalMode === 'edit' && activeItem) {
       updateRecommendation({
         id: activeItem.id,
-        name,
+        name: activeItem.name || 'Recommendation Poster',
         year,
         type,
-        tag: tag.trim() || activeItem.tag,
+        tag: '',
         image: posterImage,
+        modal_heading: modalHeading.trim(),
+        modal_body: modalBody.trim(),
+        modal_footer: modalFooter.trim(),
       });
     }
 
@@ -146,19 +154,7 @@ export default function RecommendationManager() {
               </div>
             </div>
             <div className="admin-item-body">
-              <span
-                style={{
-                  fontSize: 11,
-                  color: 'var(--admin-gold)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.08em',
-                  marginBottom: 4,
-                }}
-              >
-                {rec.tag}
-              </span>
-              <h3 className="admin-item-title">{rec.name}</h3>
-              <div className="admin-item-actions">
+              <div className="admin-item-actions" style={{ marginTop: 0 }}>
                 <button
                   type="button"
                   className="admin-btn-action edit"
@@ -191,7 +187,7 @@ export default function RecommendationManager() {
           <div className="admin-modal-window" onClick={(e) => e.stopPropagation()}>
             <div className="admin-modal-header">
               <h3 className="admin-modal-title">
-                {modalMode === 'create' ? 'Add Recommendation' : `Update "${activeItem?.name}"`}
+                {modalMode === 'create' ? 'Add Recommendation Poster' : 'Update Recommendation Poster'}
               </h3>
               <button type="button" className="admin-modal-close" onClick={closeModal}>
                 <span className="material-symbols-outlined">close</span>
@@ -199,18 +195,6 @@ export default function RecommendationManager() {
             </div>
             <form onSubmit={handleSave}>
               <div className="admin-modal-body">
-                <div className="admin-form-group">
-                  <label className="admin-form-label">Production Title</label>
-                  <input
-                    type="text"
-                    className="admin-form-input"
-                    placeholder="e.g. Starbright"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                  />
-                </div>
-
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
                   <div className="admin-form-group">
                     <label className="admin-form-label">Year</label>
@@ -235,18 +219,6 @@ export default function RecommendationManager() {
                       <option value="Web Series">Web Series</option>
                     </select>
                   </div>
-                </div>
-
-                <div className="admin-form-group">
-                  <label className="admin-form-label">Tag / Award Details</label>
-                  <input
-                    type="text"
-                    className="admin-form-input"
-                    placeholder="e.g. Fantasy / Adventure"
-                    value={tag}
-                    onChange={(e) => setTag(e.target.value)}
-                    required
-                  />
                 </div>
 
                 <div className="admin-form-group">
@@ -287,6 +259,39 @@ export default function RecommendationManager() {
                       <img src={imagePreview} alt="Poster Preview" />
                     </div>
                   )}
+                </div>
+
+                <div className="admin-form-group">
+                  <label className="admin-form-label">Modal Heading (H2 Bold)</label>
+                  <input
+                    type="text"
+                    className="admin-form-input"
+                    placeholder="e.g. Recognised at FICCI Frames 2026 for Best International VFX in Film"
+                    value={modalHeading}
+                    onChange={(e) => setModalHeading(e.target.value)}
+                  />
+                </div>
+
+                <div className="admin-form-group">
+                  <label className="admin-form-label">Modal Description (H3)</label>
+                  <textarea
+                    className="admin-form-textarea"
+                    rows={5}
+                    placeholder="Enter the recognition details or story..."
+                    value={modalBody}
+                    onChange={(e) => setModalBody(e.target.value)}
+                  />
+                </div>
+
+                <div className="admin-form-group">
+                  <label className="admin-form-label">Modal Closing Highlight (H2 Bold)</label>
+                  <textarea
+                    className="admin-form-textarea"
+                    rows={2}
+                    placeholder="e.g. A proud moment for Divinity Pictures VFX..."
+                    value={modalFooter}
+                    onChange={(e) => setModalFooter(e.target.value)}
+                  />
                 </div>
               </div>
               <div className="admin-modal-footer">

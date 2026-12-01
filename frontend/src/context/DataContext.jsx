@@ -54,10 +54,25 @@ function normalizeProject(p) {
   };
 }
 
+const initialRecMetaMap = Object.fromEntries(
+  initialRecommendations.map((r) => [
+    r.id,
+    {
+      modal_heading: r.modal_heading || '',
+      modal_body: r.modal_body || '',
+      modal_footer: r.modal_footer || '',
+    },
+  ])
+);
+
 function normalizeRecommendation(r) {
+  const defaults = initialRecMetaMap[r.id] || {};
   return {
     ...r,
     image: isValidImageUrl(r.image) ? r.image : (initialRecImageMap[r.id] || r.image),
+    modal_heading: r.modal_heading !== undefined && r.modal_heading !== '' ? r.modal_heading : (defaults.modal_heading || ''),
+    modal_body: r.modal_body !== undefined && r.modal_body !== '' ? r.modal_body : (defaults.modal_body || ''),
+    modal_footer: r.modal_footer !== undefined && r.modal_footer !== '' ? r.modal_footer : (defaults.modal_footer || ''),
   };
 }
 
@@ -226,12 +241,13 @@ export function DataProvider({ children }) {
      PROJECTS (FILMOGRAPHY) CRUD OPERATIONS
      ======================================================== */
   const addProject = async (projectData) => {
+    const cleanName = (projectData.name || 'Project Poster').trim();
     const newProj = {
       id: projectData.id ? projectData.id.trim().toLowerCase().replace(/\s+/g, '-') : `proj-${Date.now()}`,
-      name: projectData.name.trim(),
+      name: cleanName,
       year: projectData.year || `${new Date().getFullYear()}`,
       type: projectData.type || 'Movie',
-      tag: projectData.tag || 'Visual Effects',
+      tag: projectData.tag !== undefined ? projectData.tag : '',
       image: projectData.image || 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&auto=format&fit=crop&q=80',
     };
     setProjects((prev) => [newProj, ...prev]);
@@ -261,13 +277,17 @@ export function DataProvider({ children }) {
      RECOMMENDATION CRUD OPERATIONS
      ======================================================== */
   const addRecommendation = async (recData) => {
+    const cleanName = (recData.name || 'Recommendation Poster').trim();
     const newRec = {
       id: recData.id ? recData.id.trim().toLowerCase().replace(/\s+/g, '-') : `rec-${Date.now()}`,
-      name: recData.name.trim(),
+      name: cleanName,
       year: recData.year || `${new Date().getFullYear()}`,
       type: recData.type || 'Movie',
-      tag: recData.tag || 'Featured Highlight',
+      tag: recData.tag !== undefined ? recData.tag : '',
       image: recData.image || 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800&auto=format&fit=crop&q=80',
+      modal_heading: recData.modal_heading || '',
+      modal_body: recData.modal_body || '',
+      modal_footer: recData.modal_footer || '',
     };
     setRecommendations((prev) => [newRec, ...prev]);
 

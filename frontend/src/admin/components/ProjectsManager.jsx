@@ -14,19 +14,15 @@ export default function ProjectsManager() {
   const [activeItem, setActiveItem] = useState(null);
 
   // Form states
-  const [name, setName] = useState('');
   const [year, setYear] = useState('2026');
   const [type, setType] = useState('Movie');
-  const [tag, setTag] = useState('');
   const [imageUrl, setImageUrl] = useState('');
   const [imagePreview, setImagePreview] = useState('');
 
   const openCreateModal = () => {
     setActiveItem(null);
-    setName('');
     setYear(`${new Date().getFullYear()}`);
     setType('Movie');
-    setTag('Supernatural Thriller');
     setImageUrl('');
     setImagePreview('');
     setModalMode('create');
@@ -34,10 +30,8 @@ export default function ProjectsManager() {
 
   const openEditModal = (project) => {
     setActiveItem(project);
-    setName(project.name);
     setYear(project.year);
     setType(project.type);
-    setTag(project.tag);
     setImageUrl(typeof project.image === 'string' ? project.image : '');
     setImagePreview(project.image);
     setModalMode('edit');
@@ -83,25 +77,24 @@ export default function ProjectsManager() {
 
   const handleSave = (e) => {
     e.preventDefault();
-    if (!name.trim()) return;
 
     const posterImage = imagePreview || imageUrl || 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&auto=format&fit=crop&q=80';
 
     if (modalMode === 'create') {
       addProject({
-        name,
+        name: 'Project Poster',
         year,
         type,
-        tag: tag.trim() || 'Visual Effects',
+        tag: '',
         image: posterImage,
       });
     } else if (modalMode === 'edit' && activeItem) {
       updateProject({
         id: activeItem.id,
-        name,
+        name: activeItem.name || 'Project Poster',
         year,
         type,
-        tag: tag.trim() || activeItem.tag,
+        tag: '',
         image: posterImage,
       });
     }
@@ -117,8 +110,12 @@ export default function ProjectsManager() {
   };
 
   const filteredProjects = projects.filter((p) => {
-    const matchesSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          p.tag.toLowerCase().includes(searchTerm.toLowerCase());
+    const q = searchTerm.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      (p.year || '').toLowerCase().includes(q) ||
+      (p.type || '').toLowerCase().includes(q) ||
+      (p.name || '').toLowerCase().includes(q);
     const matchesType = filterType === 'All' || p.type === filterType;
     return matchesSearch && matchesType;
   });
@@ -209,21 +206,7 @@ export default function ProjectsManager() {
               </div>
             </div>
             <div className="admin-item-body">
-              <span
-                style={{
-                  fontSize: 11,
-                  color: 'var(--admin-gold)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.08em',
-                  marginBottom: 4,
-                }}
-              >
-                {project.tag}
-              </span>
-              <h3 className="admin-item-title" style={{ fontSize: 16 }}>
-                {project.name}
-              </h3>
-              <div className="admin-item-actions">
+              <div className="admin-item-actions" style={{ marginTop: 0 }}>
                 <button
                   type="button"
                   className="admin-btn-action edit"
@@ -256,7 +239,7 @@ export default function ProjectsManager() {
           <div className="admin-modal-window" onClick={(e) => e.stopPropagation()}>
             <div className="admin-modal-header">
               <h3 className="admin-modal-title">
-                {modalMode === 'create' ? 'Add New Project' : `Update "${activeItem?.name}"`}
+                {modalMode === 'create' ? 'Add New Project Poster' : 'Update Project Poster'}
               </h3>
               <button type="button" className="admin-modal-close" onClick={closeModal}>
                 <span className="material-symbols-outlined">close</span>
@@ -264,18 +247,6 @@ export default function ProjectsManager() {
             </div>
             <form onSubmit={handleSave}>
               <div className="admin-modal-body">
-                <div className="admin-form-group">
-                  <label className="admin-form-label">Project / Movie Title</label>
-                  <input
-                    type="text"
-                    className="admin-form-input"
-                    placeholder="e.g. Raja Shivaji"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                  />
-                </div>
-
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
                   <div className="admin-form-group">
                     <label className="admin-form-label">Release Year</label>
@@ -300,18 +271,6 @@ export default function ProjectsManager() {
                       <option value="Web Series">Web Series</option>
                     </select>
                   </div>
-                </div>
-
-                <div className="admin-form-group">
-                  <label className="admin-form-label">Genre / Tag</label>
-                  <input
-                    type="text"
-                    className="admin-form-input"
-                    placeholder="e.g. Historical Action / Epic"
-                    value={tag}
-                    onChange={(e) => setTag(e.target.value)}
-                    required
-                  />
                 </div>
 
                 {/* Poster Image upload or URL */}

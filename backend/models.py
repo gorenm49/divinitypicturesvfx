@@ -48,6 +48,9 @@ class Recommendation(Base):
     type = Column(String(64), default="Movie")
     tag = Column(String(128), default="Featured Highlight")
     image = Column(Text, nullable=False)
+    modal_heading = Column(Text, default="")
+    modal_body = Column(Text, default="")
+    modal_footer = Column(Text, default="")
     sort_order = Column(Integer, default=0)
     created_at = Column(DateTime, default=utc_now)
 

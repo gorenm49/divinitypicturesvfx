@@ -37,11 +37,14 @@ def create_recommendation(payload: RecommendationCreate, db: Session = Depends(g
 
     new_rec = Recommendation(
         id=rec_id,
-        name=payload.name.strip(),
+        name=(payload.name or "Recommendation Poster").strip(),
         year=payload.year or "2026",
         type=payload.type or "Movie",
-        tag=payload.tag or "Featured Highlight",
+        tag=payload.tag if payload.tag is not None else "",
         image=payload.image,
+        modal_heading=payload.modal_heading or "",
+        modal_body=payload.modal_body or "",
+        modal_footer=payload.modal_footer or "",
         sort_order=payload.sort_order or 0
     )
     db.add(new_rec)
@@ -65,6 +68,12 @@ def update_recommendation(rec_id: str, payload: RecommendationUpdate, db: Sessio
         rec.tag = payload.tag
     if payload.image is not None:
         rec.image = payload.image
+    if payload.modal_heading is not None:
+        rec.modal_heading = payload.modal_heading
+    if payload.modal_body is not None:
+        rec.modal_body = payload.modal_body
+    if payload.modal_footer is not None:
+        rec.modal_footer = payload.modal_footer
     if payload.sort_order is not None:
         rec.sort_order = payload.sort_order
 

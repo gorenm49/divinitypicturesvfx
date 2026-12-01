@@ -145,6 +145,9 @@ DEFAULT_RECOMMENDATIONS = [
         "type": "Movie",
         "tag": "Fantasy / Adventure",
         "image": "starbright",
+        "modal_heading": "Recognised at FICCI Frames 2026 for Best International VFX in Film",
+        "modal_body": "Divinity Pictures VFX is proud to have been recognised at the prestigious FICCI Frames Awards 2026 for its outstanding visual effects work on Starbright, receiving the award for Best International VFX in Film.\nStarbright was an opportunity for our team to bring together creative vision, technical expertise, and meticulous execution to deliver high-quality visual effects for an international film. From conceptualisation to final execution, our artists and technicians worked with dedication and precision to bring the creative vision to life.\nWe extend our heartfelt gratitude to the filmmakers and everyone associated with Starbright for trusting us with this project. Most importantly, this achievement belongs to every artist, supervisor, producer, and team member who contributed to making it possible.",
+        "modal_footer": "A proud moment for Divinity Pictures VFX and another milestone in our journey of creating exceptional visual effects for global cinema.",
         "sort_order": 1,
     },
     {
@@ -154,6 +157,9 @@ DEFAULT_RECOMMENDATIONS = [
         "type": "Movie",
         "tag": "Supernatural Thriller",
         "image": "baramulla",
+        "modal_heading": "",
+        "modal_body": "",
+        "modal_footer": "",
         "sort_order": 2,
     },
 ]

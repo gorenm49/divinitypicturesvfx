@@ -89,12 +89,6 @@ export default function Recommendation() {
                   <span className="material-symbols-outlined">zoom_in</span>
                   <span>View Poster</span>
                 </div>
-
-                {/* Bottom Info */}
-                <div className="poster-info">
-                  <span className="poster-tag">{project.tag}</span>
-                  <h3 className="poster-title">{project.name}</h3>
-                </div>
               </div>
             </div>
           ))}
@@ -129,30 +123,18 @@ export default function Recommendation() {
                 />
               </div>
               <div className="poster-modal-details-pane">
-                <div className="poster-modal-header">
-                  <div className="poster-modal-badges">
-                    <span className="poster-year-badge modal-badge">{selectedPoster.year}</span>
-                    <span className={`poster-type-badge ${selectedPoster.type === 'Web Series' ? 'type-series' : 'type-movie'}`}>
-                      {selectedPoster.type}
-                    </span>
-                  </div>
-                  <h3 className="poster-modal-title">{selectedPoster.name}</h3>
-                  <p className="poster-modal-tag">{selectedPoster.tag}</p>
-                </div>
-
-                <div className="poster-modal-body">
-                  <div className="modal-meta-row">
-                    <span className="meta-label">Release Year</span>
-                    <span className="meta-value">{selectedPoster.year}</span>
-                  </div>
-                  <div className="modal-meta-row">
-                    <span className="meta-label">Format</span>
-                    <span className="meta-value">{selectedPoster.type}</span>
-                  </div>
-                  <div className="modal-meta-row">
-                    <span className="meta-label">VFX</span>
-                    <span className="meta-value">Divinity Pictures VFX</span>
-                  </div>
+                <div className="rec-modal-text-content">
+                  {selectedPoster.modal_heading && (
+                    <h2 className="rec-modal-h2-bold">{selectedPoster.modal_heading}</h2>
+                  )}
+                  {selectedPoster.modal_body && (
+                    <h3 className="rec-modal-h3">{selectedPoster.modal_body}</h3>
+                  )}
+                  {selectedPoster.modal_footer && (
+                    <h2 className="rec-modal-h2-bold rec-modal-h2-closing">
+                      {selectedPoster.modal_footer}
+                    </h2>
+                  )}
                 </div>
 
                 <div className="poster-modal-footer">

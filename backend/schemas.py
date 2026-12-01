@@ -63,10 +63,10 @@ class ServiceResponse(ServiceBase):
 
 # ----------------- Project Schemas -----------------
 class ProjectBase(BaseModel):
-    name: str
+    name: Optional[str] = "Project Poster"
     year: Optional[str] = "2026"
     type: Optional[str] = "Movie"
-    tag: Optional[str] = "Visual Effects"
+    tag: Optional[str] = ""
     image: str
     sort_order: Optional[int] = 0
 
@@ -89,11 +89,14 @@ class ProjectResponse(ProjectBase):
 
 # ----------------- Recommendation Schemas -----------------
 class RecommendationBase(BaseModel):
-    name: str
+    name: Optional[str] = "Recommendation Poster"
     year: Optional[str] = "2026"
     type: Optional[str] = "Movie"
-    tag: Optional[str] = "Featured Highlight"
+    tag: Optional[str] = ""
     image: str
+    modal_heading: Optional[str] = ""
+    modal_body: Optional[str] = ""
+    modal_footer: Optional[str] = ""
     sort_order: Optional[int] = 0
 
 class RecommendationCreate(RecommendationBase):
@@ -105,6 +108,9 @@ class RecommendationUpdate(BaseModel):
     type: Optional[str] = None
     tag: Optional[str] = None
     image: Optional[str] = None
+    modal_heading: Optional[str] = None
+    modal_body: Optional[str] = None
+    modal_footer: Optional[str] = None
     sort_order: Optional[int] = None
 
 class RecommendationResponse(RecommendationBase):

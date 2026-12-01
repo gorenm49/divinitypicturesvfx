@@ -280,24 +280,6 @@ export default function Hero() {
           from blockbuster films to immersive digital experiences.
         </p>  */}
 
-      <div className="hero-buttons">
-        {/* <button className="btn-primary" onClick={() => {
-            const el = document.getElementById('projects');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }}>
-            View Our Work
-            <span className="material-symbols-outlined">arrow_forward</span>
-          </button> */}
-        <button className="btn-secondary" onClick={() => {
-          const el = document.getElementById('showreels');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }}>
-          <span className="material-symbols-outlined">play_arrow</span>
-          Watch Showreel
-        </button>
-      </div>
-      {/* </div> */}
-
       {/* <div className="scroll-indicator" onClick={scrollToServices}>
         <span>Scroll</span>
         <div className="scroll-line">

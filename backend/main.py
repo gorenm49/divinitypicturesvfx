@@ -3,10 +3,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
 
 from .config import ALLOWED_ORIGINS, UPLOAD_DIR
 from .database import engine, Base, SessionLocal
-from .seed import seed_defaults
+from .models import Recommendation
+from .seed import seed_defaults, DEFAULT_RECOMMENDATIONS
 from .routers import (
     auth,
     services,
@@ -24,10 +26,26 @@ async def lifespan(app: FastAPI):
     # Create all database tables on startup
     Base.metadata.create_all(bind=engine)
 
+    # Lightweight migration for existing SQLite recommendations table
+    with engine.begin() as conn:
+        cols = [row[1] for row in conn.execute(text("PRAGMA table_info(recommendations)")).fetchall()]
+        for col_name in ("modal_heading", "modal_body", "modal_footer"):
+            if col_name not in cols:
+                conn.execute(text(f"ALTER TABLE recommendations ADD COLUMN {col_name} TEXT DEFAULT ''"))
+
     # Seed initial studio data if database is fresh
     db = SessionLocal()
     try:
         seed_defaults(db)
+        # Backfill Starbright modal content if empty
+        starbright = db.query(Recommendation).filter(Recommendation.id == "starbright").first()
+        if starbright and not (starbright.modal_heading or "").strip():
+            default_sb = next((r for r in DEFAULT_RECOMMENDATIONS if r["id"] == "starbright"), None)
+            if default_sb:
+                starbright.modal_heading = default_sb["modal_heading"]
+                starbright.modal_body = default_sb["modal_body"]
+                starbright.modal_footer = default_sb["modal_footer"]
+                db.commit()
     finally:
         db.close()
 

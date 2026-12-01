@@ -159,7 +159,7 @@ export default function Contact() {
               </div>
               <div className="contact-detail" style={{ marginBottom: 24 }}>
                 <span className="material-symbols-outlined">call</span>
-                <a href="tel:+919967375578">+91 9967375578</a>
+                <a href="tel:+917208892376">+91 7208892376</a>
               </div>
               <div className="contact-detail">
                 <span className="material-symbols-outlined">location_on</span>

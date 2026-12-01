@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import dpLogo from '../assets/dplogo1.webp';
+import tnpLogo from '../assets/tnplogo.webp';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -32,9 +34,8 @@ export default function Navbar() {
       <nav id="main-nav" className={scrolled ? 'scrolled' : ''}>
         <div className="nav-inner">
           <div className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-
-            {/* <img src={logo} style={{ width: '50px', height: '50px' }} alt="logo" /> */}
-            Divinity Pictures
+            <img src={dpLogo} className="nav-dp-logo" alt="Divinity Pictures Logo" />
+            <span>Divinity Pictures</span>
           </div>
           <div className="nav-links">
             {links.map((link) => (
@@ -47,9 +48,13 @@ export default function Navbar() {
                 {link.label}
               </button>
             ))}
-            <button type="button" className="nav-cta" onClick={() => scrollTo('contact')}>
-              Start a Project
-            </button>
+            <div
+              className="nav-tnp-logo-wrap"
+              onClick={() => scrollTo('contact')}
+              title="TNP"
+            >
+              <img src={tnpLogo} className="nav-tnp-logo" alt="TNP Logo" />
+            </div>
           </div>
           <button type="button" className="mobile-toggle" onClick={() => setMobileOpen(true)} aria-label="Open navigation menu">
             <span className="material-symbols-outlined">menu</span>
@@ -71,9 +76,13 @@ export default function Navbar() {
             {link.label}
           </button>
         ))}
-        <button type="button" className="nav-cta" onClick={() => scrollTo('contact')}>
-          Start a Project
-        </button>
+        <div
+          className="nav-tnp-logo-wrap"
+          onClick={() => scrollTo('contact')}
+          title="TNP"
+        >
+          <img src={tnpLogo} className="nav-tnp-logo" alt="TNP Logo" />
+        </div>
       </div>
     </>
   );
