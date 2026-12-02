@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from .models import User, Service, Project, Recommendation, Showreel
+from .models import User, Service, Project, Recommendation, Showreel, HeroVideo
 from .auth import get_password_hash
 
 DEFAULT_SERVICES = [
@@ -23,6 +23,13 @@ DEFAULT_SERVICES = [
         "title": "Matte Painting",
         "desc": "Stunning digital environments that transport audiences to worlds beyond imagination.",
         "sort_order": 3,
+    },
+    {
+        "id": "srv-4",
+        "icon": "auto_fix_high",
+        "title": "AI service",
+        "desc": "Blending creativity with cutting-edge AI technology. Accelerating workflows and transforming VFX production. Turning ambitious ideas into cinematic realities.",
+        "sort_order": 4,
     },
 ]
 
@@ -157,9 +164,9 @@ DEFAULT_RECOMMENDATIONS = [
         "type": "Movie",
         "tag": "Supernatural Thriller",
         "image": "baramulla",
-        "modal_heading": "",
-        "modal_body": "",
-        "modal_footer": "",
+        "modal_heading": "Nominated at the Filmfare OTT Awards 2026 – Best VFX",
+        "modal_body": "Divinity Pictures VFX is proud to have contributed to the visual effects of Baramulla, a compelling cinematic experience that blends mystery, atmosphere, and supernatural storytelling. Our team played an integral role in bringing the film's distinctive visual world to life through detailed and immersive visual effects.\nFrom atmospheric shadows and smoke simulations to the creation of intricate tulip environments and mysterious portals, every visual element was carefully crafted to complement the narrative and enhance the film's cinematic experience.\nThis nomination is a proud milestone for Divinity Pictures VFX and a testament to the creativity, technical expertise, and dedication of our artists and production team.\nWe extend our sincere gratitude to the filmmakers and the entire production team for their trust and collaboration. Above all, this recognition belongs to every member of our team whose hard work helped shape the visual identity of Baramulla.",
+        "modal_footer": "Another proud moment for Divinity Pictures VFX as we continue to push creative and technical boundaries in visual storytelling.",
         "sort_order": 2,
     },
 ]
@@ -201,6 +208,15 @@ DEFAULT_SHOWREELS = [
         "image": "showreel-2022",
         "sort_order": 3,
     },
+]
+
+DEFAULT_HERO_VIDEOS = [
+    {
+        "id": "hero-default-bg",
+        "title": "Divinity Pictures Hero Showreel",
+        "video_url": "/uploads/backgroundscreen-1796142343824.mp4",
+        "is_active": 1,
+    }
 ]
 
 def seed_defaults(db: Session, force: bool = False):
@@ -245,5 +261,10 @@ def seed_defaults(db: Session, force: bool = False):
     if db.query(Showreel).count() == 0:
         for sr in DEFAULT_SHOWREELS:
             db.add(Showreel(**sr))
+
+    # 6. Hero Videos
+    if db.query(HeroVideo).count() == 0:
+        for hv in DEFAULT_HERO_VIDEOS:
+            db.add(HeroVideo(**hv))
 
     db.commit()

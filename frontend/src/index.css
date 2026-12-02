@@ -218,7 +218,7 @@ ul {
   top: 0;
   width: 100%;
   z-index: 100;
-  background: transparent;
+  background: #0D0D0D;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -226,7 +226,7 @@ ul {
 }
 
 #main-nav.scrolled {
-  background: rgba(17, 17, 17, 0.85);
+  background: #0D0D0D;
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 

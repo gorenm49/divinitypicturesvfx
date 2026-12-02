@@ -249,7 +249,7 @@ def test_reset_system(client):
     try:
         seed_defaults(db, force=True)
         from backend.models import Service
-        assert db.query(Service).count() == 3
+        assert db.query(Service).count() == 4
     finally:
         db.close()
 

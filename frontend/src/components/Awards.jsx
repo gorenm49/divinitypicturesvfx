@@ -6,13 +6,13 @@ const teamMembers = [
     name: 'GOKUL MAHAJAN',
     role: 'Founder – VFX Supervisor',
     initials: 'GM',
-    desc: 'Leading creative vision and technical excellence to deliver world-class visual effects and cinematic experiences.',
+    desc: 'Leading creative direction and VFX supervision, ensuring technical excellence, artistic innovation, and cinematic quality across visual effects productions.',
   },
   {
     name: 'KAPIL MORE',
     role: 'Founder – VFX Supervisor',
     initials: 'KM',
-    desc: 'Driving artistic vision, technical innovation, and cinematic excellence in visual effects.',
+    desc: 'Leads creative direction and VFX execution, combining artistic vision, and cinematic innovation to deliver exceptional visual experiences.',
   },
   {
     name: 'CHETAN MALI',
@@ -125,9 +125,9 @@ export default function Awards() {
                     <div className="team-avatar-ring">
                       <span className="team-initials">{member.initials}</span>
                     </div>
-                    <span className="team-role-badge">{member.role}</span>
+                    <h3 className="team-member-name" style={{ marginBottom: 0 }}>{member.name}</h3>
                   </div>
-                  <h3 className="team-member-name">{member.name}</h3>
+                  <span className="team-role-badge" style={{ marginBottom: '12px' }}>{member.role}</span>
                   <p className="team-member-desc">{member.desc}</p>
                 </div>
               ))}

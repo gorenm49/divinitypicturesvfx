@@ -17,6 +17,7 @@ import baramullaImg from '../assets/BARAMULLA.jpg';
 import badCopReelImg from '../assets/reel-bad-cop.jpg';
 import showreel2023Img from '../assets/reel-showreel-2023.jpg';
 import showreel2022Img from '../assets/reel-showreel-2022.jpg';
+import defaultHeroVideo from '../assets/backgroundscreen-1796142343824.mp4';
 
 export const initialServices = [
   {
@@ -36,6 +37,12 @@ export const initialServices = [
     icon: 'movie_filter',
     title: 'Matte Painting',
     desc: 'Stunning digital environments that transport audiences to worlds beyond imagination.',
+  },
+  {
+    id: 'srv-4',
+    icon: 'auto_fix_high',
+    title: 'AI service',
+    desc: 'Blending creativity with cutting-edge AI technology. Accelerating workflows and transforming VFX production. Turning ambitious ideas into cinematic realities.',
   },
 
 ];
@@ -160,9 +167,11 @@ export const initialRecommendations = [
     type: 'Movie',
     tag: 'Supernatural Thriller',
     image: baramullaImg,
-    modal_heading: '',
-    modal_body: '',
-    modal_footer: '',
+    modal_heading: 'Nominated at the Filmfare OTT Awards 2026 – Best VFX',
+    modal_body:
+      "Divinity Pictures VFX is proud to have contributed to the visual effects of Baramulla, a compelling cinematic experience that blends mystery, atmosphere, and supernatural storytelling. Our team played an integral role in bringing the film's distinctive visual world to life through detailed and immersive visual effects.\nFrom atmospheric shadows and smoke simulations to the creation of intricate tulip environments and mysterious portals, every visual element was carefully crafted to complement the narrative and enhance the film's cinematic experience.\nThis nomination is a proud milestone for Divinity Pictures VFX and a testament to the creativity, technical expertise, and dedication of our artists and production team.\nWe extend our sincere gratitude to the filmmakers and the entire production team for their trust and collaboration. Above all, this recognition belongs to every member of our team whose hard work helped shape the visual identity of Baramulla.",
+    modal_footer:
+      'Another proud moment for Divinity Pictures VFX as we continue to push creative and technical boundaries in visual storytelling.',
   },
 ];
 
@@ -199,6 +208,15 @@ export const initialShowreels = [
     videoId: 'K7k-8SHRRvg',
     youtubeUrl: 'https://youtu.be/K7k-8SHRRvg?si=8kD0GRc9A1zT0AU1',
     embedUrl: 'https://www.youtube.com/embed/K7k-8SHRRvg?autoplay=1&rel=0',
+  },
+];
+
+export const initialHeroVideos = [
+  {
+    id: 'hero-default-bg',
+    title: 'Divinity Pictures Hero Showreel',
+    video_url: defaultHeroVideo,
+    is_active: true,
   },
 ];
 

@@ -37,10 +37,18 @@ export default function Services() {
               From concept to final pixel, our team of world-class artists and technologists
               deliver visual effects that define the future of entertainment.
             </p>
-            <a href="#projects" className="pipeline-link reveal reveal-delay-3">
-              <span className="text">Explore Our Pipeline</span>
+            <button
+              type="button"
+              className="pipeline-link reveal reveal-delay-3"
+              onClick={() => {
+                const el = document.getElementById('projects');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
+            >
+              <span className="text">Explore Our Projects</span>
               <span className="material-symbols-outlined">arrow_forward</span>
-            </a>
+            </button>
           </div>
 
           <div className="services-grid">

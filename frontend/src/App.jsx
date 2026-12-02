@@ -41,8 +41,21 @@ export default function App() {
   const [isAdmin, setIsAdmin] = useState(getIsAdmin);
 
   useEffect(() => {
+    const cleanSectionHash = () => {
+      const h = window.location.hash;
+      if (h && h.toLowerCase() !== '#/admin' && h.toLowerCase() !== '#admin') {
+        const targetId = h.slice(1);
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        window.history.replaceState(null, '', window.location.pathname || '/');
+      }
+    };
+
+    cleanSectionHash();
+
     const handlePopState = () => {
       setIsAdmin(getIsAdmin());
+      cleanSectionHash();
     };
     window.addEventListener('popstate', handlePopState);
     window.addEventListener('hashchange', handlePopState);

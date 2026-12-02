@@ -4,6 +4,7 @@ import {
   initialProjects,
   initialRecommendations,
   initialShowreels,
+  initialHeroVideos,
   initialAdminUsers,
 } from '../data/initialData';
 import { api } from '../services/api';
@@ -110,7 +111,7 @@ export function DataProvider({ children }) {
   const [showreels, setShowreels] = useState(() =>
     getStoredItem(STORAGE_KEYS.SHOWREELS, initialShowreels).map(normalizeShowreel)
   );
-  const [heroVideos, setHeroVideos] = useState(() => getStoredItem(STORAGE_KEYS.HERO_VIDEOS, []));
+  const [heroVideos, setHeroVideos] = useState(() => getStoredItem(STORAGE_KEYS.HERO_VIDEOS, initialHeroVideos));
 
   // Auth & Admin Users State
   const [users, setUsers] = useState(() => getStoredItem(STORAGE_KEYS.USERS, initialAdminUsers));
@@ -164,7 +165,7 @@ export function DataProvider({ children }) {
           setShowreels(reelRes.data.map(normalizeShowreel));
         }
         if (heroRes.ok && Array.isArray(heroRes.data)) {
-          setHeroVideos(heroRes.data);
+          setHeroVideos(heroRes.data.length > 0 ? heroRes.data : initialHeroVideos);
         }
       } catch (err) {
         console.warn('FastAPI backend offline, running in resilient client mode:', err);

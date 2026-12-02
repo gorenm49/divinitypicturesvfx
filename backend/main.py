@@ -37,15 +37,16 @@ async def lifespan(app: FastAPI):
     db = SessionLocal()
     try:
         seed_defaults(db)
-        # Backfill Starbright modal content if empty
-        starbright = db.query(Recommendation).filter(Recommendation.id == "starbright").first()
-        if starbright and not (starbright.modal_heading or "").strip():
-            default_sb = next((r for r in DEFAULT_RECOMMENDATIONS if r["id"] == "starbright"), None)
-            if default_sb:
-                starbright.modal_heading = default_sb["modal_heading"]
-                starbright.modal_body = default_sb["modal_body"]
-                starbright.modal_footer = default_sb["modal_footer"]
-                db.commit()
+        # Backfill Starbright & Baramulla modal content if empty
+        for rec_id in ("starbright", "baramulla"):
+            rec = db.query(Recommendation).filter(Recommendation.id == rec_id).first()
+            if rec and not (rec.modal_heading or "").strip():
+                default_rec = next((r for r in DEFAULT_RECOMMENDATIONS if r["id"] == rec_id), None)
+                if default_rec:
+                    rec.modal_heading = default_rec["modal_heading"]
+                    rec.modal_body = default_rec["modal_body"]
+                    rec.modal_footer = default_rec["modal_footer"]
+                    db.commit()
     finally:
         db.close()
 

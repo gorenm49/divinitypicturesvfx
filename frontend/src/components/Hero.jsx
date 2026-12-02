@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useData } from '../context/DataContext';
+import defaultHeroVideo from '../assets/backgroundscreen-1796142343824.mp4';
 
 function extractYouTubeId(url) {
   if (!url) return null;
@@ -13,7 +14,12 @@ export default function Hero() {
   const canvasRef = useRef(null);
   const ytIframeRef = useRef(null);
 
-  const activeHeroVideo = heroVideos?.find((v) => v.is_active) || heroVideos?.[0] || null;
+  const activeHeroVideo = heroVideos?.find((v) => v.is_active) || heroVideos?.[0] || {
+    id: 'hero-default-bg',
+    title: 'Divinity Pictures Hero Showreel',
+    video_url: defaultHeroVideo,
+    is_active: true,
+  };
   const ytId = activeHeroVideo ? extractYouTubeId(activeHeroVideo.video_url) : null;
 
   /* ── Seamless YouTube background loop via postMessage (no playlist UI, no redundant playVideo) ── */
@@ -230,35 +236,32 @@ export default function Hero() {
   return (
     <section id="hero">
       {activeHeroVideo && (
-        <>
-          <div className="hero-bg" aria-hidden="true">
-            {ytId ? (
-              <iframe
-                ref={ytIframeRef}
-                onLoad={handleYtLoad}
-                className="hero-video-iframe"
-                src={`https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`}
-                title={activeHeroVideo.title || 'Hero Background Video'}
-                tabIndex={-1}
-                allow="autoplay; encrypted-media"
-              />
-            ) : (
-              <video
-                key={activeHeroVideo.video_url}
-                className="hero-video-bg"
-                src={activeHeroVideo.video_url}
-                autoPlay
-                muted
-                loop
-                playsInline
-                disablePictureInPicture
-                controlsList="nodownload nofullscreen noremoteplayback"
-                onContextMenu={(e) => e.preventDefault()}
-              />
-            )}
-          </div>
-          <div className="hero-overlay"></div>
-        </>
+        <div className="hero-bg" style={{ zIndex: 1 }} aria-hidden="true">
+          {ytId ? (
+            <iframe
+              ref={ytIframeRef}
+              onLoad={handleYtLoad}
+              className="hero-video-iframe"
+              src={`https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`}
+              title={activeHeroVideo.title || 'Hero Background Video'}
+              tabIndex={-1}
+              allow="autoplay; encrypted-media"
+            />
+          ) : (
+            <video
+              key={activeHeroVideo.video_url}
+              className="hero-video-bg"
+              src={activeHeroVideo.video_url}
+              autoPlay
+              muted
+              loop
+              playsInline
+              disablePictureInPicture
+              controlsList="nodownload nofullscreen noremoteplayback"
+              onContextMenu={(e) => e.preventDefault()}
+            />
+          )}
+        </div>
       )}
 
       {/* 3D Weather Canvas — sits between bg and overlay */}
