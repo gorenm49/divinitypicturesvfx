@@ -251,7 +251,11 @@ export default function Hero() {
             <video
               key={activeHeroVideo.video_url}
               className="hero-video-bg"
-              src={activeHeroVideo.video_url}
+              src={
+                import.meta.env.PROD && activeHeroVideo.id === 'hero-default-bg'
+                  ? defaultHeroVideo
+                  : activeHeroVideo.video_url
+              }
               autoPlay
               muted
               loop

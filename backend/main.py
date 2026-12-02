@@ -7,7 +7,7 @@ from sqlalchemy import text
 
 from .config import ALLOWED_ORIGINS, UPLOAD_DIR
 from .database import engine, Base, SessionLocal
-from .models import Recommendation
+from .models import Recommendation, HeroVideo
 from .seed import seed_defaults, DEFAULT_RECOMMENDATIONS
 from .routers import (
     auth,
@@ -47,6 +47,12 @@ async def lifespan(app: FastAPI):
                     rec.modal_body = default_rec["modal_body"]
                     rec.modal_footer = default_rec["modal_footer"]
                     db.commit()
+
+        # Ensure default hero video points to /src/assets/
+        default_hero = db.query(HeroVideo).filter(HeroVideo.id == "hero-default-bg").first()
+        if default_hero and default_hero.video_url == "/uploads/backgroundscreen-1796142343824.mp4":
+            default_hero.video_url = "/src/assets/backgroundscreen-1796142343824.mp4"
+            db.commit()
     finally:
         db.close()
 
@@ -70,7 +76,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Static files for poster & video thumbnail uploads
+# Static files for assets & uploads
+app.mount("/src/assets", StaticFiles(directory=UPLOAD_DIR), name="src_assets")
 app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 
 # Mount Routers

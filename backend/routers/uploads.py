@@ -35,6 +35,6 @@ async def upload_file(file: UploadFile = File(...)):
         shutil.copyfileobj(file.file, buffer)
 
     return UploadResponse(
-        url=f"/uploads/{safe_filename}",
+        url=f"/src/assets/{safe_filename}",
         filename=safe_filename
     )

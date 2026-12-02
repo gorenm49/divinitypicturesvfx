@@ -214,7 +214,7 @@ DEFAULT_HERO_VIDEOS = [
     {
         "id": "hero-default-bg",
         "title": "Divinity Pictures Hero Showreel",
-        "video_url": "/uploads/backgroundscreen-1796142343824.mp4",
+        "video_url": "/src/assets/backgroundscreen-1796142343824.mp4",
         "is_active": 1,
     }
 ]
