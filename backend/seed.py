@@ -35,13 +35,31 @@ DEFAULT_SERVICES = [
 
 DEFAULT_PROJECTS = [
     {
+        "id": "starbright-project",
+        "name": "Starbright",
+        "year": "2026",
+        "type": "Movie",
+        "tag": "Visual Effects",
+        "image": "/src/assets/starbright-1796044006187.png",
+        "sort_order": 1,
+    },
+    {
+        "id": "baramulla-project",
+        "name": "Baramulla",
+        "year": "2025",
+        "type": "Movie",
+        "tag": "Visual Effects",
+        "image": "/src/assets/baramulla-1796044241639.jpg",
+        "sort_order": 2,
+    },
+    {
         "id": "the-vvaan",
         "name": "The Vvaan",
         "year": "2026",
         "type": "Movie",
         "tag": "Supernatural Thriller",
         "image": "vvaan",
-        "sort_order": 1,
+        "sort_order": 3,
     },
     {
         "id": "raja-shivaji",
@@ -50,7 +68,7 @@ DEFAULT_PROJECTS = [
         "type": "Movie",
         "tag": "Historical Epic",
         "image": "raja-shivaji",
-        "sort_order": 2,
+        "sort_order": 4,
     },
     {
         "id": "tumbadchi-manjula",
@@ -59,7 +77,7 @@ DEFAULT_PROJECTS = [
         "type": "Movie",
         "tag": "Folklore / Drama",
         "image": "tumbadchi-manjula",
-        "sort_order": 3,
+        "sort_order": 5,
     },
     {
         "id": "paach-futacha-bachchan",
@@ -68,7 +86,7 @@ DEFAULT_PROJECTS = [
         "type": "Movie",
         "tag": "Comedy / Drama",
         "image": "paach-futacha-bachan",
-        "sort_order": 4,
+        "sort_order": 6,
     },
     {
         "id": "undekhi-s4",
@@ -77,7 +95,7 @@ DEFAULT_PROJECTS = [
         "type": "Web Series",
         "tag": "Crime Thriller",
         "image": "undekhi",
-        "sort_order": 5,
+        "sort_order": 7,
     },
     {
         "id": "dhurandhar",
@@ -86,7 +104,7 @@ DEFAULT_PROJECTS = [
         "type": "Movie",
         "tag": "Action / Spy Thriller",
         "image": "dhurandhar",
-        "sort_order": 6,
+        "sort_order": 8,
     },
     {
         "id": "tron-ares",
@@ -95,7 +113,7 @@ DEFAULT_PROJECTS = [
         "type": "Movie",
         "tag": "Sci-Fi / Action",
         "image": "tron-ares",
-        "sort_order": 7,
+        "sort_order": 9,
     },
     {
         "id": "bad-cop",
@@ -104,7 +122,7 @@ DEFAULT_PROJECTS = [
         "type": "Web Series",
         "tag": "Action / Crime",
         "image": "bad-cop",
-        "sort_order": 8,
+        "sort_order": 10,
     },
     {
         "id": "the-trial",
@@ -113,7 +131,7 @@ DEFAULT_PROJECTS = [
         "type": "Web Series",
         "tag": "Legal Drama",
         "image": "the-trial",
-        "sort_order": 9,
+        "sort_order": 11,
     },
     {
         "id": "plane",
@@ -122,7 +140,7 @@ DEFAULT_PROJECTS = [
         "type": "Movie",
         "tag": "Action / Survival Thriller",
         "image": "plane",
-        "sort_order": 10,
+        "sort_order": 12,
     },
     {
         "id": "an-action-hero",
@@ -131,7 +149,7 @@ DEFAULT_PROJECTS = [
         "type": "Movie",
         "tag": "Action / Dark Comedy",
         "image": "an-action-hero",
-        "sort_order": 11,
+        "sort_order": 13,
     },
     {
         "id": "har-har-mahadev",
@@ -140,7 +158,7 @@ DEFAULT_PROJECTS = [
         "type": "Movie",
         "tag": "Historical Action",
         "image": "har-har-mahadev",
-        "sort_order": 12,
+        "sort_order": 14,
     },
 ]
 

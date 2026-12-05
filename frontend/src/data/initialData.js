@@ -13,6 +13,8 @@ import harHarMahadevImg from '../assets/HAR HAR MAHADEV.jpeg';
 
 import starbrightImg from '../assets/STARBRIGHT.png';
 import baramullaImg from '../assets/BARAMULLA.jpg';
+import starbrightProjectImg from '../assets/starbright-1796044006187.png';
+import baramullaProjectImg from '../assets/baramulla-1796044241639.jpg';
 
 import badCopReelImg from '../assets/reel-bad-cop.jpg';
 import showreel2023Img from '../assets/reel-showreel-2023.jpg';
@@ -48,6 +50,22 @@ export const initialServices = [
 ];
 
 export const initialProjects = [
+  {
+    id: 'starbright-project',
+    name: 'Starbright',
+    year: '2026',
+    type: 'Movie',
+    tag: 'Visual Effects',
+    image: starbrightProjectImg,
+  },
+  {
+    id: 'baramulla-project',
+    name: 'Baramulla',
+    year: '2025',
+    type: 'Movie',
+    tag: 'Visual Effects',
+    image: baramullaProjectImg,
+  },
   {
     id: 'the-vvaan',
     name: 'The Vvaan',
