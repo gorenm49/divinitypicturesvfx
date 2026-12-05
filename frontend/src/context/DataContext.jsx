@@ -49,9 +49,10 @@ function isValidImageUrl(url) {
 }
 
 function normalizeProject(p) {
+  const isLocalAssetRef = typeof p.image === 'string' && p.image.startsWith('/src/assets/');
   return {
     ...p,
-    image: isValidImageUrl(p.image) ? p.image : (initialProjectImageMap[p.id] || p.image),
+    image: !isLocalAssetRef && isValidImageUrl(p.image) ? p.image : (initialProjectImageMap[p.id] || p.image),
   };
 }
 

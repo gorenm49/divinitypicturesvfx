@@ -40,7 +40,7 @@ DEFAULT_PROJECTS = [
         "year": "2026",
         "type": "Movie",
         "tag": "Visual Effects",
-        "image": "/src/assets/STARBRIGHT.png",
+        "image": "starbright",
         "sort_order": 1,
     },
     {
@@ -49,7 +49,7 @@ DEFAULT_PROJECTS = [
         "year": "2025",
         "type": "Movie",
         "tag": "Visual Effects",
-        "image": "/src/assets/BARAMULLA.jpg",
+        "image": "baramulla",
         "sort_order": 2,
     },
     {
