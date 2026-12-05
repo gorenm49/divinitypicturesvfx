@@ -218,7 +218,6 @@ ul {
   top: 0;
   width: 100%;
   z-index: 100;
-  background: #0D0D0D;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -226,7 +225,6 @@ ul {
 }
 
 #main-nav.scrolled {
-  background: #0D0D0D;
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -259,9 +257,9 @@ ul {
 }
 
 .nav-dp-logo {
-  height: 30px;
+  height: 38px;
   width: auto;
-  max-height: 30px;
+  max-height: 38px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
@@ -271,10 +269,11 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 34px;
+  height: 38px;
   flex-shrink: 0;
   cursor: pointer;
   transition: opacity 0.25s ease;
+  /* border: 1px solid red; */
 }
 
 .nav-tnp-logo-wrap:hover {
@@ -282,11 +281,12 @@ ul {
 }
 
 .nav-tnp-logo {
-  height: 32px;
+  height: 45px;
   width: auto;
-  max-height: 32px;
+  max-height: 45px;
   object-fit: contain;
   display: block;
+  filter: brightness(1.9) contrast(1.1) drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
 }
 
 .nav-logo:hover {
@@ -929,6 +929,7 @@ ul {
 /* ===== FEATURED PROJECTS & FILMOGRAPHY ===== */
 #projects {
   background: var(--bg);
+  padding-top: 70px;
 }
 
 .filmography-controls {
@@ -1164,13 +1165,11 @@ ul {
 .poster-overlay-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.6) 30%,
-    rgba(0, 0, 0, 0.1) 60%,
-    rgba(0, 0, 0, 0.35) 100%
-  );
+  background: linear-gradient(to top,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.6) 30%,
+      rgba(0, 0, 0, 0.1) 60%,
+      rgba(0, 0, 0, 0.35) 100%);
   pointer-events: none;
   transition: opacity 0.3s ease;
 }
@@ -1441,6 +1440,7 @@ ul {
     opacity: 0;
     transform: scale(0.92) translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -1647,6 +1647,7 @@ ul {
   position: relative;
   background: var(--bg);
   overflow: hidden;
+  padding-top: 70px;
 }
 
 .recommendation-glow {
@@ -1711,6 +1712,7 @@ ul {
 /* ===== SHOWREELS ===== */
 #showreels {
   background: var(--bg);
+  padding-top: 70px;
 }
 
 .showreels-carousel {
@@ -2002,6 +2004,7 @@ ul {
     backdrop-filter: blur(0px);
     -webkit-backdrop-filter: blur(0px);
   }
+
   100% {
     background: rgba(0, 0, 0, 0.85);
     backdrop-filter: blur(20px);
@@ -2015,6 +2018,7 @@ ul {
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
+
   100% {
     background: rgba(0, 0, 0, 0);
     backdrop-filter: blur(0px);
@@ -2055,6 +2059,7 @@ ul {
     opacity: 0;
     transform: scale(0.5);
   }
+
   100% {
     opacity: 1;
     transform: scale(1);
@@ -2066,6 +2071,7 @@ ul {
     opacity: 1;
     transform: scale(1);
   }
+
   100% {
     opacity: 0;
     transform: scale(0.5);
@@ -2094,6 +2100,7 @@ ul {
     transform: scale(0.7) translateY(60px);
     opacity: 0;
   }
+
   100% {
     transform: scale(1) translateY(0);
     opacity: 1;
@@ -2105,6 +2112,7 @@ ul {
     transform: scale(1) translateY(0);
     opacity: 1;
   }
+
   100% {
     transform: scale(0.85) translateY(40px);
     opacity: 0;
@@ -2149,6 +2157,7 @@ ul {
     opacity: 0;
     transform: translateY(10px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -2175,6 +2184,7 @@ ul {
     opacity: 0;
     transform: translateY(20px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -2186,6 +2196,7 @@ ul {
     opacity: 1;
     transform: translateY(0);
   }
+
   100% {
     opacity: 0;
     transform: translateY(-10px);
@@ -2239,6 +2250,7 @@ ul {
     opacity: 0;
     transform: translateY(30px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -2250,6 +2262,7 @@ ul {
     opacity: 1;
     transform: translateY(0);
   }
+
   100% {
     opacity: 0;
     transform: translateY(20px);
@@ -3178,25 +3191,24 @@ textarea.form-input {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: none;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--beige);
-  transition: all 0.3s;
+  transition: transform 0.25s ease, filter 0.25s ease;
   cursor: pointer;
 }
 
 .footer-social-link:hover {
-  background: var(--brown);
-  border-color: var(--brown);
-  color: var(--white);
+  transform: translateY(-2px) scale(1.06);
+  filter: brightness(1.08);
 }
 
 .footer-social-link svg {
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .footer-col-title {

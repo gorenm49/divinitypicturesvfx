@@ -66,13 +66,13 @@ export default function Showreels() {
     return (
       <section id="showreels" className="section-padding" ref={sectionRef}>
         <div className="container">
-          <div className="label-with-lines reveal">
+          {/* <div className="label-with-lines reveal">
             <div className="label-line"></div>
             <span className="section-label" style={{ marginBottom: 0 }}>
               Showreels
             </span>
             <div className="label-line"></div>
-          </div>
+          </div> */}
           <h2
             className="section-title reveal reveal-delay-1"
             style={{ textAlign: 'center', marginBottom: 40 }}
@@ -98,13 +98,13 @@ export default function Showreels() {
   return (
     <section id="showreels" className="section-padding" ref={sectionRef}>
       <div className="container">
-        <div className="label-with-lines reveal">
+        {/* <div className="label-with-lines reveal">
           <div className="label-line"></div>
           <span className="section-label" style={{ marginBottom: 0 }}>
             Showreels
           </span>
           <div className="label-line"></div>
-        </div>
+        </div> */}
         <h2
           className="section-title reveal reveal-delay-1"
           style={{ textAlign: 'center', marginBottom: 80 }}

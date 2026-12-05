@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import dpLogo from '../assets/dplogo1.webp';
-import tnpLogo from '../assets/tnplogo.webp';
+import dpLogo from '../assets/newdplogo.png';
+import tnpLogo from '../assets/newtnplogo.png';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -23,7 +23,7 @@ export default function Navbar() {
   const links = [
     { label: 'Services', id: 'services' },
     { label: 'Projects', id: 'projects' },
-    { label: 'Acknowledgement', id: 'recommendation' },
+    { label: 'Awards & Accolades', id: 'recommendation' },
     { label: 'Showreels', id: 'showreels' },
     { label: 'About us', id: 'awards' },
     { label: 'Contact', id: 'contact' },
@@ -78,7 +78,7 @@ export default function Navbar() {
         ))}
         <div
           className="nav-tnp-logo-wrap"
-          onClick={() => scrollTo('contact')}
+          // onClick={() => scrollTo('contact')}
           title="TNP"
         >
           <img src={tnpLogo} className="nav-tnp-logo" alt="TNP Logo" />

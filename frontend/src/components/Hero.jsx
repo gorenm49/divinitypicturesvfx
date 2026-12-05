@@ -287,6 +287,16 @@ export default function Hero() {
           from blockbuster films to immersive digital experiences.
         </p>  */}
 
+      <div className="hero-buttons">
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={() => document.getElementById('showreels')?.scrollIntoView({ behavior: 'smooth' })}
+        >
+          View Showreels
+        </button>
+      </div>
+
       {/* <div className="scroll-indicator" onClick={scrollToServices}>
         <span>Scroll</span>
         <div className="scroll-line">

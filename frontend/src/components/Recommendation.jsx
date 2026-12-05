@@ -42,22 +42,22 @@ export default function Recommendation() {
       <div className="recommendation-glow"></div>
       <div className="container">
         {/* Section Heading */}
-        <div className="label-with-lines reveal">
+        {/* <div className="label-with-lines reveal">
           <div className="label-line"></div>
           <span className="section-label" style={{ marginBottom: 0 }}>
             Curated Highlights
           </span>
           <div className="label-line"></div>
-        </div>
+        </div> */}
         <h2 className="section-title reveal reveal-delay-1" style={{ textAlign: 'center' }}>
-          Acknowledgment
+          Awards & Accolades
         </h2>
-        <p
+        {/* <p
           className="section-subtitle reveal reveal-delay-2"
           style={{ textAlign: 'center', margin: '0 auto 48px' }}
         >
           Signature productions recognized for award-winning visual effects and cinematic storytelling.
-        </p>
+        </p> */}
 
         {/* Poster Grid identical to Projects Section */}
         <div className="recommendation-posters-grid">

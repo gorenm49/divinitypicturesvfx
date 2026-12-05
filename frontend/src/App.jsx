@@ -16,7 +16,7 @@ import AdminApp from './admin/AdminApp';
 function PublicWebsite({ onNavigateAdmin }) {
   return (
     <>
-      <LoadingScreen />
+      {/* <LoadingScreen /> */}
       <Navbar onNavigateAdmin={onNavigateAdmin} />
       <Hero />
       <Services />
